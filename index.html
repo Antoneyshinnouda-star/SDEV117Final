@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SDEV 117 Final Study Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <button type="button" id="sidebar-toggle" class="icon-btn mobile-only" aria-label="Toggle topic sidebar" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <div class="brand-mark" aria-hidden="true">117</div>
+        <div class="brand-text">
+          <span class="brand-title">SDEV 117 Study Studio</span>
+          <span class="brand-subtitle">100% Source-Grounded Final Prep</span>
+        </div>
+      </div>
+
+      <nav class="primary-nav" aria-label="Primary sections">
+        <button type="button" class="nav-pill" data-view="sources">
+          <span class="nav-dot dot-neutral" aria-hidden="true"></span>
+          <span>Source Manager</span>
+        </button>
+        <button type="button" class="nav-pill active" data-view="learn">
+          <span class="nav-index">1</span>
+          <span>Learn</span>
+        </button>
+        <button type="button" class="nav-pill" data-view="study">
+          <span class="nav-index">2</span>
+          <span>Study</span>
+          <span id="nav-missed-badge" class="badge-pill badge-danger hidden">0</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="mastery-chip" title="Overall concept mastery">
+          <span id="header-progress-text">0 / 0 Learned</span>
+          <div class="mini-progress-track">
+            <div id="header-progress-fill" class="mini-progress-fill"></div>
+          </div>
+        </div>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle dark or light theme" title="Switch theme">
+          <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="theme-icon-moon" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section id="view-learn" class="view-section active" aria-label="Learn concepts">
+      <div class="learn-shell">
+        <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+        <aside id="topic-sidebar" class="topic-sidebar" aria-label="Concept roadmap">
+          <div class="sidebar-header">
+            <div class="sidebar-title-row">
+              <h2>Concept Roadmap</h2>
+              <span id="sidebar-progress-pct" class="pct-pill">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="sidebar-progress-fill" class="progress-fill"></div>
+            </div>
+            <div class="sidebar-controls">
+              <input type="search" id="concept-search" class="text-input" placeholder="Filter concepts or terms..." aria-label="Filter concepts">
+              <div class="status-filter-row" role="group" aria-label="Filter by learning status">
+                <button type="button" class="filter-chip active" data-status-filter="all">All</button>
+                <button type="button" class="filter-chip" data-status-filter="not-started">Not Started</button>
+                <button type="button" class="filter-chip" data-status-filter="in-progress">In Progress</button>
+                <button type="button" class="filter-chip" data-status-filter="learned">Learned</button>
+              </div>
+            </div>
+          </div>
+          <div id="sidebar-module-list" class="sidebar-module-list"></div>
+        </aside>
+
+        <article id="concept-detail" class="concept-detail" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <section id="view-study" class="view-section" aria-label="Study and active recall">
+      <div class="study-shell">
+        <div class="study-header">
+          <div class="study-header-top">
+            <div>
+              <h1>Active Recall &amp; Testing</h1>
+              <p class="muted-text">Every flashcard, question, and feedback reference is grounded strictly in your SDEV 117 materials.</p>
+            </div>
+            <div class="study-scope-controls">
+              <label class="toggle-chip">
+                <input type="checkbox" id="study-learned-only">
+                <span>Learned concepts only</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="study-topic-picker" class="study-topic-picker" aria-label="Select topics to study"></div>
+
+          <div class="study-tabs" role="tablist" aria-label="Study modes">
+            <button type="button" class="study-tab active" role="tab" aria-selected="true" data-study-tab="flashcards">
+              <span>Flashcards</span>
+              <span id="tab-flashcards-count" class="tab-count">0</span>
+            </button>
+            <button type="button" class="study-tab" role="tab" aria-selected="false" data-study-tab="quiz">
+              <span>Practice Quiz</span>
+              <span id="tab-quiz-count" class="tab-count">0</span>
+            </button>
+            <button type="button" class="study-tab" role="tab" aria-selected="false" data-study-tab="review">
+              <span>Missed-Concept Review</span>
+              <span id="tab-review-count" class="tab-count count-alert">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="study-panel-flashcards" class="study-panel active">
+          <div class="flashcard-toolbar">
+            <div class="filter-row" role="group" aria-label="Filter flashcards">
+              <button type="button" class="filter-chip active" data-fc-filter="all">All Cards</button>
+              <button type="button" class="filter-chip" data-fc-filter="unseen">Unreviewed</button>
+              <button type="button" class="filter-chip" data-fc-filter="still-learning">Still Learning</button>
+              <button type="button" class="filter-chip" data-fc-filter="mastered">Mastered</button>
+            </div>
+            <div class="toolbar-right">
+              <span id="fc-counter" class="counter-label">0 / 0</span>
+              <button type="button" id="fc-shuffle-btn" class="btn btn-secondary btn-sm">Shuffle Deck</button>
+            </div>
+          </div>
+
+          <div id="flashcard-stage" class="flashcard-stage"></div>
+
+          <div id="flashcard-controls" class="flashcard-controls">
+            <div class="fc-nav-group">
+              <button type="button" id="fc-prev-btn" class="btn btn-secondary">Previous</button>
+              <button type="button" id="fc-flip-btn" class="btn btn-ghost">Flip Card</button>
+              <button type="button" id="fc-next-btn" class="btn btn-secondary">Next</button>
+            </div>
+            <div class="fc-rating-group">
+              <button type="button" id="fc-still-learning-btn" class="btn btn-warning">Still Learning</button>
+              <button type="button" id="fc-mastered-btn" class="btn btn-success">Mastered</button>
+            </div>
+          </div>
+          <p class="shortcut-hint">Shortcuts: Space to flip, Left/Right arrows to move, 1 for Still Learning, 2 for Mastered.</p>
+        </div>
+
+        <div id="study-panel-quiz" class="study-panel">
+          <div class="quiz-toolbar">
+            <div class="filter-row" role="group" aria-label="Filter quiz question type">
+              <button type="button" class="filter-chip active" data-quiz-type="all">All Types</button>
+              <button type="button" class="filter-chip" data-quiz-type="mcq">Multiple Choice</button>
+              <button type="button" class="filter-chip" data-quiz-type="short">Short Answer</button>
+              <button type="button" class="filter-chip" data-quiz-type="code">Coding</button>
+            </div>
+            <div class="toolbar-right">
+              <span id="quiz-score-pill" class="score-pill">Score: 0 / 0</span>
+              <button type="button" id="quiz-shuffle-btn" class="btn btn-secondary btn-sm">Shuffle Questions</button>
+              <button type="button" id="quiz-restart-btn" class="btn btn-secondary btn-sm">Restart Quiz</button>
+            </div>
+          </div>
+          <div id="quiz-container" class="quiz-container"></div>
+        </div>
+
+        <div id="study-panel-review" class="study-panel">
+          <div id="review-container" class="review-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-sources" class="view-section" aria-label="Source manager">
+      <div class="sources-shell">
+        <div class="sources-header">
+          <div>
+            <h1>Source Manager &amp; Grounding Ledger</h1>
+            <p class="muted-text">All lessons, flashcards, and quiz explanations are strictly bound to the verified source registry below. You can also import additional structured JSON modules or store reference notes locally.</p>
+          </div>
+          <div class="sources-header-actions">
+            <button type="button" id="export-progress-btn" class="btn btn-secondary btn-sm">Export Progress</button>
+            <label class="btn btn-secondary btn-sm file-btn">
+              <span>Import Progress</span>
+              <input type="file" id="import-progress-input" accept=".json" class="sr-only">
+            </label>
+            <button type="button" id="reset-progress-btn" class="btn btn-danger btn-sm">Reset Progress</button>
+          </div>
+        </div>
+
+        <div class="grounding-banner">
+          <div class="grounding-badge">Strict Grounding Active</div>
+          <p>Zero outside facts or unverified definitions are included. Every explanation block, flashcard back, and quiz rationale carries a direct source citation. Study Guide prompts whose answers are not present in the attached slide PDFs are explicitly marked so you can check your class notes.</p>
+        </div>
+
+        <div class="sources-grid">
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h2>Loaded Sources Registry</h2>
+              <span id="source-count-badge" class="tab-count">0</span>
+            </div>
+            <div id="source-registry-list" class="source-registry-list"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <h2>Import Additional JSON Module</h2>
+              <button type="button" id="load-schema-btn" class="btn btn-ghost btn-sm">Insert JSON Template</button>
+            </div>
+            <p class="muted-text small-text">Paste a source-grounded module JSON object (or upload a <code>.json</code> file) to append new lessons, flashcards, and quiz questions directly into your local study library.</p>
+            <div class="upload-row">
+              <label class="btn btn-secondary btn-sm file-btn">
+                <span>Upload .json File</span>
+                <input type="file" id="module-file-input" accept=".json" class="sr-only">
+              </label>
+              <button type="button" id="clear-custom-modules-btn" class="btn btn-ghost btn-sm hidden">Remove Custom Modules</button>
+            </div>
+            <textarea id="module-json-input" class="code-textarea" rows="10" placeholder='{"source": {...}, "module": {...}, "concepts": [...], "flashcards": [...], "quiz": [...]}'></textarea>
+            <div class="panel-actions">
+              <button type="button" id="import-module-btn" class="btn btn-primary">Validate &amp; Add Module</button>
+              <span id="import-status-msg" class="status-msg" role="status"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card scratchpad-card">
+          <div class="panel-card-header">
+            <h2>Saved Source Notes Vault</h2>
+            <span id="notes-save-status" class="muted-text small-text">Saved locally</span>
+          </div>
+          <p class="muted-text small-text">Paste extra lecture notes, code snippets, or upload a <code>.txt</code>/<code>.md</code> file to keep alongside your study materials in <code>localStorage</code>.</p>
+          <div class="upload-row">
+            <label class="btn btn-secondary btn-sm file-btn">
+              <span>Load .txt / .md Notes</span>
+              <input type="file" id="notes-file-input" accept=".txt,.md" class="sr-only">
+            </label>
+            <button type="button" id="clear-notes-btn" class="btn btn-ghost btn-sm">Clear Notes</button>
+          </div>
+          <textarea id="source-notes-textarea" class="notes-textarea" rows="6" placeholder="Paste additional source text or personal class notes here..."></textarea>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
